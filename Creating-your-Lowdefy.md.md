@@ -1,8 +1,10 @@
+```yaml
 ---
 author: sheshallconquer
 status: 'in-progress'
 type: config-spec
 ---
+```
 
 # Overview
 
