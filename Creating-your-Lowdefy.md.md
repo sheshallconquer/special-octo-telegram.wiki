@@ -176,6 +176,27 @@ The potential value of addressing these in a loop is that you can build out what
   - [ ] What functions are being performed within this request? (`operators`)
 
 
+### Lowdefy.yaml 
+
+This below is the basic app schema to start building from. 
+Once you have your initial notes, you can start drafting the interface in this kind of format, even if it's just bullet points, links, and images for now. 
+
+
+```yaml
+name: Example # name this
+lowdefy: 4.0.0-rc.15 
+licence: MIT
+
+cli: 
+config: 
+auth: 
+global: 
+connections: 
+plugins: 
+menus: 
+pages: 
+```
+
 # Concept Details
 
 ### events and actions
