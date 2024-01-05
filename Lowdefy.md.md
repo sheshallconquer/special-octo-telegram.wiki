@@ -71,6 +71,8 @@ Since you already have some rough ideas, you might like to compile some examples
 
 The goal of this is to make it practical without locking you into one particular style or way of doing things. The closer it can be to what the actual data looks like, the better. A nice way to generate some specific data could be to make a spreadsheet table or to make a small Apple shortcut or similar. An example can go a long way! 
 
+Make it v basic, just an idea, because building the interface and capturing fake data on there lets you test the user experience and generate data at the same time.
+
 ### Meta-patterns
 #### Branching & Iteration
 
