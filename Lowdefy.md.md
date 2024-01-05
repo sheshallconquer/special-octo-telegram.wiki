@@ -149,6 +149,8 @@ When you review your first rough drafts that account for the `documents`, `users
 
 Based on these pages, and how the documents are written and edited, you might start to see how the data patterns are emerging. You can then start creating whatever diagrams you need in order to facilitate this. However, there should already be some diagrams to begin with if you're creating from an existing build pattern.
 
+If you consider what will be the same between pages, are there any templates that can help make it easier? (e.g. similar formatting between pages?)
+
 #### 3. Does this cover what you need it to cover
 
 - [ ] Does this contain every document, every user, every story?
