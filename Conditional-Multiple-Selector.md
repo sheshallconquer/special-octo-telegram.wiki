@@ -282,3 +282,8 @@ this corresponds with the information in the multiple selector element:
 ```
 
 with just a few options and changes we've gotten the interface to look like this: 
+
+
+<img width="509" alt="image" src="https://github.com/sheshallconquer/special-octo-telegram/assets/77326235/855fb3da-1e0f-4fed-8861-a648f3c90360">
+
+<img width="513" alt="image" src="https://github.com/sheshallconquer/special-octo-telegram/assets/77326235/fc324144-dd9a-4673-8cc7-93effe7cbe76">
