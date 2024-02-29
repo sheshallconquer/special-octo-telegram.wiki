@@ -69,7 +69,7 @@ Later in the pipeline, we can call this variable we have set, which will be eval
 
 Based on the different multiple selectors we will want to get an array of values from a different column. This would be easier if we could match on a particular value, but seeing as we are referencing a column, there are a few possible ways to do it. 
 
-#### Writing a conditional addFields for the values from the button selector 
+#### option 1: Writing a conditional addFields for the values from the button selector 
 
 ```yaml 
     - $addFields:
@@ -100,7 +100,7 @@ Based on the different multiple selectors we will want to get an array of values
 
 The problem with this is that it might not easily allow for change because it essentially hard codes the values and column names into the aggregation
 
-#### creating a more complex object in the button values
+#### option 2: creating a more complex object in the button values
 
 We could set these variables early on, but for CRUD purposes, when we write this to the database it will come as a nested object in an already nested object, which is probably not what we want either 
 
@@ -122,7 +122,7 @@ the subsequent lookups would have to reference `app_attributes.level.lookup` etc
 
 this gets a bit messy to manage and is probably not great in the data. 
 
-#### Creating an extra state to manage the context information between selectors 
+#### option 3: Creating an extra state to manage the context information between selectors 
 
 In addition to fetching the requests in the events section of the button selector, we might also set up a new state to take the instructions of the button selector and translate them for the aggregation in something like a dictionary lookup. This newly created state would match the existing variables in the button selector to a desired outcome which can be used as the payload for the aggregation. 
 
@@ -166,7 +166,7 @@ properties:
 
 If you wanted to do this, you'd have to also think about how to create the title name for the multiple selector or other blocks you are trying to use. 
 
-#### Just make many requests 
+#### option 4: Just make many requests 
 
 The other alternative is to simply make a separate request for each aggregation with a specific field attached to it which is called and managed by the multiple selector, all of which exist but are only visible on button selection. All requests would be called on load, which makes the page more responsive for the user because the information is immediately available rather than having to wait for the request to run. If there are many instances of these sorts of fields on a page, this is probably a bad idea. 
 
@@ -181,7 +181,23 @@ requests:
 
 but we also need to specify when this request is called, which we could write into the events for the page, but probably would be better written into the component page. If it's all sitting in one file then don't worry about this.
 
+The event that serves to call the request can either happen in the button selector, on the page mount, or can sit in the within the box component which we currently have in a separate file. 
 
+```yaml 
+id: app_attributes
+type: Box
+layout:
+  contentGutter: 16
+events:
+  onMount:
+    - id: fetch_data
+      type: Request
+      messages:
+        loading: true
+      params: get_branch_level
+```
+
+but it could just as easily sit just about anywhere else.
 
 ## 3. telling the trigger block to fetch the request 
 
@@ -197,7 +213,72 @@ we are using onChange because we want the information to change when the button 
           params: get_branch_level
 ```
 
+## 4. calling the results into the selector block. 
 
+### How to have a variable Title on a selector?
 
+The first option is probably the simplest, which is just to have as many multiple selector blocks as you have options, and then to set a visible on button selector value is ?.
 
+```yaml 
+  - id: app_attributes.areas
+    type: MultipleSelector
+    required: true
+    visible:
+      _eq:
+        - _state: app_attributes.level
+        - 2
+    properties:
+      title: Areas
+      options:
+        _ref:
+``` 
 
+The other option relates to all the ways we could've written the aggregation. We could create another dictionary to pass in the value, or create some sort of logic for the title. so that the name changes based on some preconditions we have set. This context could be managed in the Multiple selector (destination) or Button selector (origin) of the values. 
+
+### How to format the results in the selector
+
+If we are asking the user to select items from a list where we need a specific type of data (e.g. id or code), but this isn't necessarily the easiest for the user to read, we can use some lowdefy to make this easier to read without compromising the infromation we need, similar to the value and label of the button selector. 
+
+We would first have to do the group, and in this case, we want branch_code and branch_name. The group can be as simple as grouping by branch_code and using a `$first` expression on branch name. 
+
+Thereafter we can project which is where our options come in. 
+
+In this particular example we've decided to: 
+1. Display the branch name and the branch code with 'CODE - NAME' format
+2. write the branch code to the database as the key value 
+3. after selection have the displayed names as the branch codes rather than branch code and id 
+4. render the codes slightly differently. 
+
+this is how it works: 
+
+```yaml
+    - $project:
+        value: $_id
+        label:
+          $concat:
+            - $_id
+            - ' - '
+            - $branch_name
+        tag:
+          title: $_id
+
+```
+
+this corresponds with the information in the multiple selector element: 
+
+```yaml
+  - id: app_attributes.branches
+    type: MultipleSelector
+    required: true
+    visible:
+      _eq:
+        - _state: app_attributes.level
+        - 1
+    properties:
+      title: Branches
+      options:
+        _request: get_branch_level
+      renderTags: true
+```
+
+with just a few options and changes we've gotten the interface to look like this: 
